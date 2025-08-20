@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegance Formal Wear - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header" id="mainHeader">
+        <!-- Header content will be dynamically loaded by script.js -->
+    </header>
+
+    <main>
+        <!-- Hero Banner Section -->
+        <section class="hero-banner">
+            <div class="hero-content">
+                <h1>Timeless Elegance for Every Occasion</h1>
+                <p>Discover our exquisite collection of formal wear for Men, Women, and Kids.</p>
+                <a href="products.html" class="btn primary-btn">Shop Now</a>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="categories-section section-padding">
+            <div class="container">
+                <h2 class="section-title">Shop by Category</h2>
+                <div class="category-grid">
+                    <a href="products.html?category=men" class="category-card">
+                        <img src="images/category-men.jpg" alt="Men's Formal Wear">
+                        <div class="category-overlay"><h3>Men</h3></div>
+                    </a>
+                    <a href="products.html?category=women" class="category-card">
+                        <img src="images/category-women.jpg" alt="Women's Formal Wear">
+                        <div class="category-overlay"><h3>Women</h3></div>
+                    </a>
+                    <a href="products.html?category=kids" class="category-card">
+                        <img src="images/category-kids.jpg" alt="Kids' Formal Wear">
+                        <div class="category-overlay"><h3>Kids</h3></div>
+                    </a>
+                    <a href="products.html?category=accessories" class="category-card">
+                        <img src="images/category-accessories.jpg" alt="Accessories">
+                        <div class="category-overlay"><h3>Accessories</h3></div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products Section -->
+        <section class="featured-products section-padding">
+            <div class="container">
+                <h2 class="section-title">Our Featured Items</h2>
+                <div class="product-grid" id="featuredProductGrid">
+                    <!-- Featured products will be loaded here by script.js -->
+                </div>
+                <div class="text-center mt-40">
+                    <a href="products.html" class="btn secondary-btn">View All Products</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer" id="mainFooter">
+        <!-- Footer content will be dynamically loaded by script.js -->
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load a few random products as featured
+            const featuredProductGrid = document.getElementById('featuredProductGrid');
+            const numFeatured = 4; // Display 4 featured products
+
+            // Shuffle products and pick the first 'numFeatured'
+            const shuffledProducts = [...products].sort(() => 0.5 - Math.random());
+            const selectedFeatured = shuffledProducts.slice(0, numFeatured);
+
+            if (featuredProductGrid) {
+                selectedFeatured.forEach(product => {
+                    const productCard = createProductCard(product);
+                    featuredProductGrid.appendChild(productCard);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
